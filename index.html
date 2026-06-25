@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-Bit Snake Game</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell" aria-label="8-Bit Snake">
+    <section class="hud" aria-label="Game stats">
+      <div id="score" class="hud__item hud__item--score">Score: 0</div>
+      <div id="score2" class="hud__item hud__item--score2 is-hidden">Player 2 Score: 0</div>
+      <div id="level" class="hud__item hud__item--level">Level: 1</div>
+      <div id="powerupTimerDisplay" class="hud__item hud__item--power is-hidden">Power-Up: 0</div>
+      <div id="highscore" class="hud__item hud__item--high">High Score: 0</div>
+    </section>
+
+    <button id="toggleMusicBtn" class="music-button" type="button" aria-pressed="false" title="Toggle menu music">
+      Music Off
+    </button>
+
+    <canvas id="game" class="game-canvas is-hidden" width="400" height="400" aria-label="Snake game board"></canvas>
+
+    <section id="mainMenu" class="panel panel--menu" aria-label="Main menu">
+      <h1>8-Bit Snake</h1>
+      <button class="menu-button" type="button" data-mode="single">Single Player</button>
+      <button class="menu-button" type="button" data-mode="multi">2 Players</button>
+
+      <button id="toggleObstacles" class="option-toggle" type="button" aria-pressed="false">
+        <span id="checkbox-obstacles" class="checkbox" aria-hidden="true"></span>
+        Obstacles
+      </button>
+
+      <button id="togglePowerups" class="option-toggle" type="button" aria-pressed="false" aria-expanded="false">
+        <span id="checkbox-powerups" class="checkbox" aria-hidden="true"></span>
+        Power-Ups <span id="powerups-arrow" aria-hidden="true">></span>
+      </button>
+
+      <div id="powerups-submenu" class="powerups-submenu is-hidden">
+        <label>
+          <input type="checkbox" id="toggle-slow" data-powerup="slow" checked />
+          <span class="powerup-label powerup-label--slow">Slow-Down</span>
+        </label>
+        <label>
+          <input type="checkbox" id="toggle-ghost" data-powerup="ghost" checked />
+          <span class="powerup-label powerup-label--ghost">Ghost Mode</span>
+        </label>
+        <label>
+          <input type="checkbox" id="toggle-shrink" data-powerup="shrink" checked />
+          <span class="powerup-label powerup-label--shrink">Shrink</span>
+        </label>
+      </div>
+    </section>
+
+    <section id="skinSelector" class="panel panel--skin is-hidden" aria-label="Skin selector">
+      <p id="skinPrompt">Player 1: Select Snake Skin</p>
+      <div class="skin-grid" role="list">
+        <button class="skin-option selected" type="button" data-skin="default">Default</button>
+        <button class="skin-option" type="button" data-skin="blue">Blue</button>
+        <button class="skin-option" type="button" data-skin="yellow">Yellow</button>
+        <button class="skin-option" type="button" data-skin="purple">Purple</button>
+        <button class="skin-option" type="button" data-skin="green">Green</button>
+        <button class="skin-option" type="button" data-skin="pink">Pink</button>
+      </div>
+      <button id="startGameBtn" class="menu-button menu-button--compact" type="button">Start Game</button>
+    </section>
+
+    <section id="gameOverScreen" class="panel panel--dialog is-hidden" aria-live="assertive">
+      <div id="gameOverMessage" class="dialog-title">Game Over</div>
+      <div class="dialog-actions">
+        <button id="retryGameBtn" class="menu-button menu-button--compact" type="button">Try Again</button>
+        <button id="mainMenuBtn" class="menu-button menu-button--compact" type="button">Main Menu</button>
+      </div>
+    </section>
+
+    <section id="pauseOverlay" class="panel panel--dialog is-hidden" aria-live="polite">
+      <div class="dialog-title">Paused</div>
+      <button id="resumeGameBtn" class="menu-button menu-button--compact" type="button">Continue</button>
+    </section>
+
+    <nav id="mobileControls" class="mobile-controls is-hidden" aria-label="Mobile controls">
+      <button type="button" data-mobile-direction="up" aria-label="Move up">^</button>
+      <div class="mobile-controls__row">
+        <button type="button" data-mobile-direction="left" aria-label="Move left">&lt;</button>
+        <button type="button" data-mobile-direction="down" aria-label="Move down">v</button>
+        <button type="button" data-mobile-direction="right" aria-label="Move right">&gt;</button>
+      </div>
+      <button class="mobile-controls__pause" type="button" data-mobile-pause>Pause</button>
+    </nav>
+  </main>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
